@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+margin:0;
+min-height:100vh;
+background:linear-gradient(120deg,#ffe0e9,#ffd1dc);
+font-family:Segoe UI, sans-serif;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+max-width:600px;
+background:white;
+border-radius:22px;
+padding:35px;
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+text-align:center;
+position:relative;
+}
+
+h1{
+color:#d6336c;
+font-size:42px;
+animation:softGlow 2s infinite alternate;
+}
+
+@keyframes softGlow{
+from{text-shadow:0 0 6px #ffb6c1;}
+to{text-shadow:0 0 18px #ff69b4;}
+}
+
+.message{
+font-size:22px;
+color:#444;
+min-height:70px;
+}
+
+button{
+margin-top:25px;
+background:#ff4b7d;
+border:none;
+color:white;
+padding:12px 30px;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+}
+
+#openHeart{display:none;}
+#final{display:none;animation:fade 1.5s;}
+
+@keyframes fade{
+from{opacity:0;}to{opacity:1;}
+}
+
+.videoBox{
+width:260px;
+border-radius:18px;
+margin-top:15px;
+box-shadow:0 0 25px rgba(255,105,180,.7);
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+font-size:22px;
+opacity:.6;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* Mobile */
+@media(max-width:600px){
+h1{font-size:34px;}
+.message{font-size:19px;}
+.videoBox{width:220px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>My Beautiful Love 💖</h1>
+
+  <div class="message" id="text"></div>
+
+  <button id="nextBtn" onclick="nextMessage()">Next 💌</button>
+  <button id="openHeart" onclick="openHeart()">Open My Heart 💖</button>
+
+  <div id="final">
+    <p>You are my favorite memory 💕</p>
+
+    <video class="videoBox" controls autoplay loop muted>
+      <source src="lovevideo.mp4" type="video/mp4">
+    </video>
+
+    <p>I love you forever ❤️</p>
+  </div>
+</div>
+
+<script>
+const messages=[
+"The day you came into my life, everything changed.",
+"Your smile is my favorite thing in the world.",
+"With you, every moment feels magical.",
+"You are my today and my forever ❤️"
+];
+
+let index=0;
+let char=0;
+
+function typeText(){
+ if(char < messages[index].length){
+  document.getElementById("text").innerHTML += messages[index].charAt(char);
+  char++;
+  setTimeout(typeText,60);
+ }
+}
+typeText();
+
+function nextMessage(){
+ if(index < messages.length-1){
+  index++;
+  char=0;
+  document.getElementById("text").innerHTML="";
+  typeText();
+ }else{
+  document.getElementById("nextBtn").style.display="none";
+  document.getElementById("openHeart").style.display="inline-block";
+ }
+}
+
+function openHeart(){
+ document.getElementById("openHeart").style.display="none";
+ document.getElementById("final").style.display="block";
+}
+
+/* Floating hearts background */
+function createHeart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="💖";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=Math.random()*3+4+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,900);
+</script>
+
+</body>
+</html>
